@@ -18,6 +18,7 @@ import kotlin.reflect.KClass
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.minutes
+import kotlin.time.ExperimentalTime
 import kotlin.time.toJavaDuration
 
 abstract class DailyRunWorker(
@@ -26,6 +27,7 @@ abstract class DailyRunWorker(
     private val time: LocalTime
 ) : CoroutineWorker(appContext, workerParams) {
     companion object {
+        @OptIn(ExperimentalTime::class)
         fun schedule(
             context: Context,
             workerClass: KClass<out DailyRunWorker>,
